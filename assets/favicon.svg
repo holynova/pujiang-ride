@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="浦江骑行">
+  <rect width="64" height="64" rx="14" fill="#10242a"/>
+  <path d="M8 38h48v4H8z" fill="#1c4a57"/>
+  <path d="M12 38V23h5v15zm8 0V16l5-6 5 6v22zm13 0V20h7v18zm10 0V25h4v-7h3v7h3v13z" fill="#dce4df" opacity=".92"/>
+  <path d="M22.5 16h5l-2.5-6z" fill="#2b7562"/>
+  <path d="M6 48c9-5 17-5 26 0s17 5 26 0" fill="none" stroke="#d5fb52" stroke-width="4.5" stroke-linecap="round"/>
+  <circle cx="17" cy="49" r="3" fill="#d5fb52"/>
+  <circle cx="47" cy="49" r="3" fill="#d5fb52"/>
+</svg>

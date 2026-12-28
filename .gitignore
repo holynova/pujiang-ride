@@ -1,0 +1,13 @@
+node_modules/
+cache/
+.*-cache/
+__pycache__/
+*.pyc
+dist/
+.wrangler/
+Compare.html
+Pujiang-Field.zip
+*.mp4
+docs/comparison/*.jpg
+docs/field-sheet.jpg
+docs/comparison-preview.jpg

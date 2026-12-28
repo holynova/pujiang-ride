@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>浦江骑行 · 实景复拍</title>
+<style>
+:root{color-scheme:dark;--ink:#ebefed;--muted:#a3b3b7;--border:#324045;--lime:#cbf466;--panel:#1a282d}
+*{box-sizing:border-box}body{margin:0;background:#101a1e;color:var(--ink);font:15px/1.6 "Microsoft YaHei",sans-serif}
+main{width:min(1860px,95vw);margin:0 auto;padding:17px 0 26px}
+header,nav,.controls,.modes,.key,footer,.notes,.track,.desc{display:flex;align-items:center}
+header,nav,.notes,footer,.desc{justify-content:space-between;gap:14px}header{padding-bottom:15px;border-bottom:1px solid var(--border)}
+.brand{font-weight:700;font-size:20px;letter-spacing:.03em}.brand span{font:13px Arial;letter-spacing:.15em;color:var(--lime);margin-left:12px}
+.controls,.modes{gap:6px}button,a,select{font:inherit;font-size:14px;cursor:pointer;border:1px solid var(--border);padding:7px 13px;border-radius:6px;text-decoration:none;background:var(--panel);color:var(--ink)}
+button:hover,a:hover,select:hover{border-color:#b0c1bd}button:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid var(--lime)}
+[aria-pressed=true],#ride{background:var(--lime);border-color:var(--lime);color:#14231e;font-weight:600}
+nav{padding:17px 0}h1{display:inline;font-size:clamp(20px,1.7vw,31px);margin:0}#num{color:var(--lime);font:bold 18px Arial;letter-spacing:.06em;margin-right:15px}#dist{font:600 16px Arial;color:var(--lime)}#params{color:var(--muted);font-size:13px;margin-left:14px}
+#stage{display:grid;grid-template-columns:1fr 1fr;gap:8px}figure{margin:0;min-width:0;position:relative;background:var(--panel)}
+figcaption{padding:9px 14px;display:flex;align-items:center;justify-content:space-between;font-size:14px;gap:4px}figcaption span{color:var(--muted);font:13px Arial}
+figure img{display:block;width:100%;aspect-ratio:16/9;object-fit:fill}#divider,#slider{display:none}
+#stage.slide{display:block;width:min(100%,115vh);aspect-ratio:16/9;margin:auto;position:relative;--cut:50%;overflow:hidden}
+.slide figure{position:absolute;inset:0}.slide #actual{clip-path:inset(0 calc(100% - var(--cut)) 0 0);z-index:2}
+.slide figcaption{background:#0f181dde;position:absolute;left:12px;top:12px;border-radius:4px}.slide figcaption span{display:none}.slide #sim figcaption{left:auto;right:12px}
+.slide #slider{display:block;opacity:0;position:absolute;inset:0;z-index:4;width:100%;height:100%;margin:0;cursor:ew-resize;touch-action:pan-y}
+.slide #divider{display:grid;place-items:center;position:absolute;left:var(--cut);top:0;bottom:0;z-index:3;width:3px;background:#fff;transform:translateX(-50%);box-shadow:0 0 6px #0006}
+#slider:focus-visible+#divider{background:var(--lime)}#divider:before{content:"‹　›";position:absolute;display:grid;place-items:center;width:44px;height:44px;background:#fff;color:#101a1e;border-radius:50%;font:600 18px Arial;box-shadow:0 1px 11px #001b}
+.notes{padding:16px 0;align-items:flex-start;display:grid;grid-template-columns:1fr 1fr;gap:22px}.notes p{display:flex;margin:0;font-size:14px}.notes b{margin-right:13px;color:var(--lime);flex:none}.notes p+p b{color:#c5d0d3}
+.track{gap:6px;padding:4px 0 16px}.track button{position:relative;display:block;flex:1;padding:0;overflow:hidden;background:none;min-width:0;border-radius:4px;border:2px solid transparent}
+.track button.current{border-color:var(--lime)}.track img{display:block;width:100%;aspect-ratio:1.42;object-fit:cover;opacity:.66}
+.track button:hover img,.track .current img{opacity:1}.track i{position:absolute;font:bold 12px Arial;left:0;bottom:0;padding:3px 5px;color:white;background:#0a141adb}.track button.current i{color:#11201c;background:var(--lime)}
+footer{border-top:1px solid var(--border);padding:12px 0 0;font-size:12px;color:var(--muted)}.credit{max-width:65%}.key{gap:6px}.key a{white-space:nowrap}
+@media(max-width:1050px){.track{flex-wrap:wrap}.track button{flex:0 0 calc(10% - 6px)}.brand span{display:none}nav{flex-wrap:wrap}.notes{gap:11px}footer{flex-wrap:wrap}.credit{max-width:100%}}
+@media(max-width:740px){main{width:93vw;padding-top:10px}header{flex-wrap:wrap;gap:9px}.brand{font-size:17px}.brand span{display:inline;font-size:11px}.controls{width:100%}select{min-width:0;flex:1}button,a,select{font-size:13px;padding:7px 9px}#params{display:block;margin:0;font-size:11px}#num{margin-right:7px;font-size:14px}nav{padding:10px 0;gap:8px}#stage{grid-template-columns:1fr;gap:5px}figcaption{font-size:12px;padding:4px 9px}figcaption span{font-size:11px}.notes{grid-template-columns:1fr;gap:6px;padding:9px 0}.notes p{font-size:13px}.track button{flex:0 0 calc(20% - 5px)}.track img{aspect-ratio:1.85}.track i{font-size:10px}footer{flex-direction:column-reverse;align-items:flex-start}.slide figcaption{top:5px;padding:2px 6px}.slide #actual figcaption{left:5px}.slide #sim figcaption{right:5px}.slide #divider:before{width:34px;height:34px;font-size:13px}}
+</style>
+<main>
+<header><div class="brand">浦江骑行　实景复拍<span>SHANGHAI / 01</span></div>
+<div class="controls"><button id="prev" aria-label="上一站">←</button><select id="select" aria-label="选择复拍点"></select><button id="next" aria-label="下一站">→</button><a id="ride" target="_blank" rel="noopener">在游戏中查看 ↗</a></div></header>
+<nav><div aria-live="polite"><div><span id="num"></span><h1 id="title"></h1></div><span id="dist"></span><span id="params"></span></div>
+<div class="modes"><button id="both" aria-pressed="true">并排对照</button><button id="wipe" aria-pressed="false">拖动分界线</button></div></nav>
+<div id="stage">
+<figure id="actual"><figcaption><b id="timestamp"></b><span>Wei’s Travel　/　2021</span></figcaption><img id="a" alt="原片实景"></figure>
+<figure id="sim"><figcaption><b>游戏　近似同机位</b><span>Three.js　/　1920 × 1080</span></figcaption><img id="b" alt="游戏复拍"></figure>
+<input id="slider" type="range" min="0" max="100" value="50" aria-label="实景所占百分比"><div id="divider"></div>
+</div>
+<div class="notes"><p><b>观察</b><span id="note"></span></p><p><b>差异</b><span id="gap"></span></p></div>
+<div class="track" id="track" aria-label="自陆家嘴至塘桥的取景点"></div>
+<footer><div class="credit">实景 © 阿为逛世界 Wei’s Travel《上海浦江东岸滨江骑行道秀美春天之行》　地图 © OpenStreetMap contributors<br>原片从塘桥北行，里程从陆家嘴起算。机位据画面估计，无原始定位与镜头标定。实景截帧仅供本地勘景核对。</div>
+<div class="key"><a id="jpg" target="_blank">打开对比图 ↗</a><a id="source" rel="noopener" target="_blank">查看原片 ↗</a></div></footer>
+</main>
+<script>
+const plates=/*PLATES*/
+const $=id=>document.getElementById(id)
+let index=0
+for(const [i,p] of plates.entries()){
+ $('select').add(new Option(p.code+'　'+p.place,i))
+ let btn=document.createElement('button')
+ btn.title=p.code+' '+p.title
+ btn.setAttribute('aria-label',btn.title)
+ btn.innerHTML='<img loading="lazy" alt=""><i>'+p.code+'</i>'
+ btn.firstChild.src=p.game
+ btn.onclick=()=>show(i)
+ $('track').append(btn)
+}
+function show(i){
+ index=(i+plates.length)%plates.length
+ const s=plates[index]
+ $('select').selectedIndex=index
+ $('num').textContent=s.code+' / '+plates.length
+ $('title').textContent=s.title
+ $('dist').textContent=s.km+' km'
+ $('params').textContent='方位 '+s.azimuth.toFixed(1)+'°　俯仰 '+s.pitch+'°　垂直视场 '+s.fov+'°　机位高 '+s.eye+' m'
+ $('timestamp').textContent='实景　'+s.stamp
+ $('source').href=s.url
+ $('source').textContent='原片 '+s.stamp+' ↗'
+ $('jpg').href='docs/comparison/'+s.file
+ $('ride').href='Pujiang.html#shot='+s.sec
+ $('a').src=s.real
+ $('b').src=s.game
+ $('note').textContent=s.note
+ $('gap').textContent=s.gap
+ for(const [n,btn] of Array.from($('track').children).entries()){
+   btn.classList.toggle('current',n===index)
+   btn.setAttribute('aria-current',n===index?'true':'false')
+ }
+ history.replaceState(null,'','#'+s.code)
+}
+$('prev').onclick=()=>show(index-1)
+$('next').onclick=()=>show(index+1)
+$('select').onchange=()=>show($('select').selectedIndex)
+function mode(wipe){
+ $('stage').classList.toggle('slide',wipe)
+ $('wipe').setAttribute('aria-pressed',String(wipe))
+ $('both').setAttribute('aria-pressed',String(!wipe))
+}
+$('both').onclick=()=>mode(false)
+$('wipe').onclick=()=>mode(true)
+$('slider').oninput=()=>$('stage').style.setProperty('--cut',$('slider').value+'%')
+addEventListener('keydown',e=>{
+ if(e.target.matches('select,input')||e.altKey||e.metaKey||e.ctrlKey)return
+ if(e.key==='ArrowLeft')show(index-1)
+ if(e.key==='ArrowRight')show(index+1)
+})
+function fromHash(){
+ const n=Number(location.hash.slice(1))
+ show(Number.isInteger(n)&&n>=1&&n<=plates.length?n-1:0)
+}
+addEventListener('hashchange',fromHash)
+fromHash()
+</script></html>

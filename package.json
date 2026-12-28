@@ -1,0 +1,22 @@
+{
+  "name": "pujiang-ride",
+  "version": "1.0.0",
+  "description": "Three.js + GIS 3D cycling game along Shanghai's Huangpu River East Bank from Lujiazui to Tangqiao",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "build:web": "node tools/build.mjs && node tools/stage-web.mjs",
+    "test": "node --test tools/route.test.mjs",
+    "qa": "node tools/ride.mjs",
+    "clearance": "node tools/clearance.mjs",
+    "film": "node tools/film.mjs",
+    "compare": "node tools/recapture.mjs && node tools/atlas.mjs",
+    "test:compare": "node tools/check-atlas.mjs",
+    "test:bank": "node tools/check-bank.mjs",
+    "bank": "node tools/bund-views.mjs && node tools/bank-gallery.mjs",
+    "film:bank": "node tools/film.mjs --bank"
+  },
+  "dependencies": { "three": "0.180.0" },
+  "devDependencies": { "esbuild": "0.25.10", "playwright-core": "1.55.0" }
+}
